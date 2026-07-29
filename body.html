@@ -1,0 +1,148 @@
+
+
+<div id="toast-container"></div>
+
+<!-- Login overlay (shown until user is authenticated) -->
+<div id="login-overlay">
+    <div class="login-card">
+        <div class="login-logo">
+            <i class="fas fa-wand-magic-sparkles text-white text-2xl"></i>
+        </div>
+        <h2 class="text-2xl font-bold text-center gradient-text mb-1" data-i18n="login_title">Masuk ke StickerPack</h2>
+        <p class="text-sm text-center text-gray-500 mb-6" data-i18n="login_subtitle">Pakai email yang sama dengan saat beli di Lynk.id</p>
+
+        <form id="login-form" class="flex flex-col gap-3">
+            <div>
+                <label for="login-email" class="text-xs font-semibold text-gray-700 block mb-1.5" data-i18n="login_email_label">Email</label>
+                <input
+                    type="email" id="login-email" class="login-input" autocomplete="email" required
+                    placeholder="nama@email.com" data-i18n-ph="login_email_ph"
+                >
+            </div>
+            <div id="login-error" class="login-error hidden"></div>
+            <button type="submit" id="login-submit-btn" class="login-submit">
+                <i class="fas fa-arrow-right-to-bracket"></i>
+                <span data-i18n="login_submit">Masuk</span>
+            </button>
+        </form>
+
+        <p class="text-xs text-center text-gray-400 mt-5" data-i18n="login_help">
+            Belum punya akses?
+            <a href="https://lynk.id/arullagi" target="_blank" rel="noopener noreferrer" class="login-help-link" data-i18n="login_lynkid_cta">Beli di Lynk.id</a>
+        </p>
+    </div>
+</div>
+
+<header class="px-4 sm:px-8 py-4 sm:py-6 flex justify-between items-center max-w-7xl mx-auto">
+    <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl gradient-primary flex items-center justify-center shadow-lg">
+            <i class="fas fa-wand-magic-sparkles text-white text-xl"></i>
+        </div>
+        <div>
+            <h1 class="text-xl sm:text-2xl font-bold gradient-text" data-i18n="app_title">StickerPack Studio</h1>
+            <p class="text-xs text-gray-500" data-i18n="app_subtitle">Bikin sticker pack-mu sendiri</p>
+        </div>
+    </div>
+    <div class="flex gap-2 items-center">
+        <div id="lang-switcher" class="flex gap-1.5">
+            <button class="lang-pill active" data-lang="id">&#x1F1EE;&#x1F1F3; ID</button>
+            <button class="lang-pill" data-lang="en">&#x1F1EC;&#x1F1E7; EN</button>
+            <button class="lang-pill" data-lang="ms">&#x1F1F2;&#x1F1FE; MS</button>
+        </div>
+        <button id="logout-btn" class="logout-btn hidden" title="Logout">
+            <i class="fas fa-arrow-right-from-bracket"></i><span data-i18n="login_logout">Keluar</span>
+        </button>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-8 pb-12">
+    <div class="flex flex-col lg:flex-row gap-6 lg:gap-8">
+
+        <!-- LEFT: Controls -->
+        <aside class="w-full lg:w-5/12 lg:sticky lg:top-6 lg:self-start space-y-6">
+
+            <!-- Step 1: Upload -->
+            <section id="step-upload" class="card p-6">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-9 h-9 rounded-xl gradient-primary flex items-center justify-center font-bold text-white shadow">1</div>
+                    <h3 class="text-base font-bold text-gray-800" data-i18n="step1_title">Upload Foto Wajah</h3>
+                </div>
+                <label for="upload-input" id="upload-box" class="block cursor-pointer text-center py-6 px-4 border-2 border-dashed rounded-xl transition-all" style="border-color:#A5B4FC; background:linear-gradient(135deg,#F5F3FF 0%,#EDE9FE 100%);">
+                    <div id="upload-placeholder" class="flex flex-col items-center gap-2">
+                        <i class="fas fa-cloud-upload-alt text-3xl" style="color:#7C3AED;"></i>
+                        <span class="font-semibold text-sm" style="color:#5B21B6;" data-i18n="step1_cta">Klik untuk upload foto</span>
+                        <span class="text-xs text-gray-500" data-i18n="step1_hint">Foto close-up wajah &#x2014; terang &amp; jelas</span>
+                    </div>
+                    <img id="upload-preview" class="hidden mx-auto max-h-44 rounded-lg shadow-md" alt="Preview">
+                    <input type="file" id="upload-input" class="hidden" accept="image/png,image/jpeg,image/webp,.heic,.HEIC">
+                </label>
+                <button type="button" id="upload-remove-btn" class="hidden mt-2 w-full bg-red-500 hover:bg-red-600 text-white text-sm py-2 px-3 rounded-lg font-medium">
+                    <i class="fas fa-times mr-1"></i><span data-i18n="step1_remove">Hapus Foto</span>
+                </button>
+            </section>
+
+            <!-- Step 2: Template -->
+            <section id="step-template" class="card p-6">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-9 h-9 rounded-xl gradient-primary flex items-center justify-center font-bold text-white shadow">2</div>
+                    <h3 class="text-base font-bold text-gray-800" data-i18n="step2_title">Pilih Template</h3>
+                </div>
+                <div id="template-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+            </section>
+
+            <!-- Step 3: Expressions -->
+            <section id="step-expressions" class="card p-6">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl gradient-primary flex items-center justify-center font-bold text-white shadow">3</div>
+                        <h3 id="step3-title" class="text-base font-bold text-gray-800">Ekspresi</h3>
+                    </div>
+                    <span id="step3-counter" class="text-xs font-bold px-2.5 py-1 rounded-full bg-purple-100 text-purple-700"><span id="step3-counter-num">0</span><span data-i18n="step3_counter_suffix">/10</span></span>
+                </div>
+                <p id="step3-hint" class="text-xs text-gray-500 mb-3"></p>
+                <div id="step3-body"></div>
+            </section>
+
+            <!-- Step 4: Ratio + Generate -->
+            <section id="step-ratio-generate" class="card p-6">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-9 h-9 rounded-xl gradient-primary flex items-center justify-center font-bold text-white shadow">4</div>
+                    <h3 class="text-base font-bold text-gray-800" data-i18n="step4_title">Aspect Ratio</h3>
+                </div>
+                <div id="ratio-grid" class="grid grid-cols-4 gap-2 mb-4">
+                    <button type="button" data-ratio="1:1" class="ratio-btn selected"><i class="fas fa-square mr-1"></i>1:1</button>
+                    <button type="button" data-ratio="4:5" class="ratio-btn"><i class="fas fa-image mr-1"></i>4:5</button>
+                    <button type="button" data-ratio="9:16" class="ratio-btn"><i class="fas fa-mobile-alt mr-1"></i>9:16</button>
+                    <button type="button" data-ratio="3:4" class="ratio-btn"><i class="fas fa-rectangle-list mr-1"></i>3:4</button>
+                </div>
+                <button id="generate-btn" type="button" class="btn-primary w-full py-3.5 rounded-xl text-base flex items-center justify-center" disabled>
+                    <i class="fas fa-bolt mr-2"></i><span id="generate-btn-text" data-i18n="generate_btn">Generate Sticker Pack</span>
+                </button>
+            </section>
+
+        </aside>
+
+        <!-- RIGHT: Results -->
+        <section id="results-pane" class="w-full lg:w-7/12 card p-6 min-h-[400px]">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-base font-bold text-gray-800" data-i18n="results_title">Hasil Sticker Pack</h3>
+                <button id="download-all-btn" class="hidden btn-primary text-sm py-2 px-4 rounded-lg">
+                    <i class="fas fa-download mr-1.5"></i><span data-i18n="download_all">Download Semua</span>
+                </button>
+            </div>
+            <div id="results-empty" class="flex flex-col items-center justify-center text-center py-16">
+                <i class="fas fa-icons text-6xl" style="color:#E5E7EB; margin-bottom:1rem;"></i>
+                <h3 class="font-semibold text-gray-500" data-i18n="empty_title">Sticker pack akan muncul di sini</h3>
+                <p class="mt-1 text-sm text-gray-400" data-i18n="empty_hint">Upload foto + pilih ekspresi, lalu klik Generate</p>
+            </div>
+            <div id="results-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </section>
+    </div>
+</main>
+
+<footer class="text-center text-xs text-gray-400 py-6">
+    StickerPack Studio &middot; Powered by Gemini &middot; for Indonesia &amp; Malaysia
+</footer>
+
+
+
